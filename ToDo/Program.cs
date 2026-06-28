@@ -51,6 +51,7 @@ foreach (Tarea tarea in tareasPendientes)
     Console.WriteLine($"Duración: {tarea.Duracion}");
 }
 
+
 // 3. Desarrolle una interfaz para mover las tareas pendientes a realizadas.
 // La lista de tareas realizadas (por ejemplo, List<Tarea> tareasRealizadas) 
 // inicialmente estará vacía.
@@ -89,6 +90,41 @@ do
 } while (idBuscado != 0);
 
 
+// 4. Desarrolle una función para buscar tareas pendientes por descripción y 
+// mostrarla por consola.
+
+BuscarTarea(tareasPendientes);
+
+static void BuscarTarea(List<Tarea> tareasPendientes)
+{
+    Console.Write("\nIngrese una descripción de tarea pendiente a buscar: ");
+    string texto = Console.ReadLine();
+
+    bool encontrada = false;
+
+    foreach (Tarea tarea in tareasPendientes)
+    {
+        if (tarea.Descripcion.IndexOf(texto) != -1)
+        {
+            Console.WriteLine("\n===== TAREAS PENDIENTES =====");
+            Console.WriteLine($"\nID: {tarea.TareaID}");
+            Console.WriteLine($"Descripción: {tarea.Descripcion}");
+            Console.WriteLine($"Duración: {tarea.Duracion}");
+
+            encontrada = true;
+        }
+    }
+
+    if (!encontrada)
+    {
+        Console.WriteLine("No se encontraron tareas.");
+    }
+}
+
+
+// 5. Mostrar un listado de todas las tareas (pendientes y realizadas)
+
+Console.WriteLine("\n===== LISTADO COMPLETO DE TAREAS =====");
 Console.WriteLine("\n===== TAREAS PENDIENTES =====");
 
 foreach (Tarea tarea in tareasPendientes)
